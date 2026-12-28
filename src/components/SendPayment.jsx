@@ -82,7 +82,7 @@ export function SendPayment({
         TransactionBuilder.fromXDR(signedXdr, getNetworkPassphrase())
       );
 
-      setStatus({ ok: true, message: `Sent. Hash: ${result.hash}` });
+      setStatus({ ok: true, message: `Sent. Hash: ${result.hash}`, hash: result.hash });
       setDestination("");
       setAmount("");
       setMemo("");
@@ -216,9 +216,9 @@ export function SendPayment({
           <div className="stellar-ui-status-icon">{status.ok ? "✓" : "!"}</div>
           <div className="stellar-ui-status-text">
             <span>{status.message}</span>
-            {status.ok && status.message.includes("Hash:") && (
+            {status.ok && status.hash && (
               <a
-                href={getExplorerTxUrl(status.message.split("Hash: ")[1])}
+                href={getExplorerTxUrl(encodeURIComponent(status.hash))}
                 target="_blank"
                 rel="noreferrer"
                 className="stellar-ui-status-link"
