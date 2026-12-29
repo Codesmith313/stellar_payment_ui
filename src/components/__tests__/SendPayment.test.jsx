@@ -4,6 +4,8 @@ import { render, fireEvent } from "@testing-library/react";
 import * as horizon from "../../lib/horizon.js";
 import { SendPayment } from "../SendPayment.jsx";
 
+const SOURCE = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
+
 describe("SendPayment Component", () => {
   it("renders form fields for recipient, amount, and memo", () => {
     const { container } = render(
@@ -56,5 +58,25 @@ describe("SendPayment Component", () => {
     const select = container.querySelector(".stellar-ui-addon-select");
     expect(select).toBeTruthy();
     expect(select.children.length).toBe(2);
+  });
+
+  it("disables the quick-amount chips during submission so they can't change the amount", () => {
+    vi.spyOn(horizon, "getServer").mockReturnValue({
+      loadAccount: () => new Promise(() => {}),
+    });
+    const { container, getByText } = render(
+      <SendPayment sourcePublicKey={SOURCE} signTransaction={vi.fn()} />
+    );
+    fireEvent.change(container.querySelector("#stellar-dest"), { target: { value: SOURCE } });
+    fireEvent.click(getByText("25 XLM"));
+    expect(container.querySelector("#stellar-amount").value).toBe("25");
+
+    fireEvent.submit(container.querySelector("form"));
+    const chips = container.querySelectorAll(".stellar-ui-chip");
+    expect(chips.length).toBe(3);
+    chips.forEach((chip) => expect(chip.disabled).toBe(true));
+    fireEvent.click(getByText("100 XLM"));
+    expect(container.querySelector("#stellar-amount").value).toBe("25");
+    vi.restoreAllMocks();
   });
 });
