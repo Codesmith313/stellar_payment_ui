@@ -179,6 +179,7 @@ export function SendPayment({
             maxLength={28}
             onChange={(e) => setMemo(e.target.value)}
             placeholder="Payment memo reference"
+            disabled={sending || !sourcePublicKey}
             autoComplete="off"
           />
         </div>
