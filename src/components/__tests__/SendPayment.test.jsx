@@ -79,4 +79,23 @@ describe("SendPayment Component", () => {
     expect(container.querySelector("#stellar-amount").value).toBe("25");
     vi.restoreAllMocks();
   });
+
+  it("disables every input and the asset picker during submission", () => {
+    vi.spyOn(horizon, "getServer").mockReturnValue({
+      loadAccount: () => new Promise(() => {}),
+    });
+    const assets = [{ type: "native", code: "XLM" }, { code: "USDC", issuer: SOURCE }];
+    const { container } = render(
+      <SendPayment sourcePublicKey={SOURCE} signTransaction={vi.fn()} assets={assets} />
+    );
+    const fields = ["#stellar-dest", "#stellar-amount", "#stellar-memo", ".stellar-ui-addon-select"].map((s) =>
+      container.querySelector(s)
+    );
+    fields.forEach((field) => expect(field.disabled).toBe(false));
+    fireEvent.change(fields[0], { target: { value: SOURCE } });
+    fireEvent.change(fields[1], { target: { value: "5" } });
+    fireEvent.submit(container.querySelector("form"));
+    fields.forEach((field) => expect(field.disabled).toBe(true));
+    vi.restoreAllMocks();
+  });
 });
