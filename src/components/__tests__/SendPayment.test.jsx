@@ -98,4 +98,26 @@ describe("SendPayment Component", () => {
     fields.forEach((field) => expect(field.disabled).toBe(true));
     vi.restoreAllMocks();
   });
+
+  it("re-enables the chips and inputs after a failed submission", async () => {
+    vi.spyOn(horizon, "getServer").mockReturnValue({
+      loadAccount: () => Promise.reject(new Error("account not found")),
+    });
+    const { container, findByText } = render(
+      <SendPayment sourcePublicKey={SOURCE} signTransaction={vi.fn()} />
+    );
+    fireEvent.change(container.querySelector("#stellar-dest"), { target: { value: SOURCE } });
+    fireEvent.change(container.querySelector("#stellar-amount"), { target: { value: "5" } });
+    fireEvent.submit(container.querySelector("form"));
+    await findByText("account not found");
+    container.querySelectorAll(".stellar-ui-chip").forEach((chip) => expect(chip.disabled).toBe(false));
+    expect(container.querySelector("#stellar-amount").disabled).toBe(false);
+    vi.restoreAllMocks();
+  });
+
+  it("disables the chips and inputs when no account is connected", () => {
+    const { container } = render(<SendPayment signTransaction={vi.fn()} />);
+    container.querySelectorAll(".stellar-ui-chip").forEach((chip) => expect(chip.disabled).toBe(true));
+    expect(container.querySelector("#stellar-amount").disabled).toBe(true);
+  });
 });
