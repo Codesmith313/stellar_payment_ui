@@ -140,6 +140,7 @@ export function SendPayment({
             onChange={(e) => setAmount(e.target.value)}
             placeholder="0.00"
             inputMode="decimal"
+            disabled={sending || !sourcePublicKey}
             required
             autoComplete="off"
           />
@@ -148,6 +149,7 @@ export function SendPayment({
               className="stellar-ui-addon-select"
               value={selectedAssetIndex}
               onChange={(e) => setSelectedAssetIndex(Number(e.target.value))}
+              disabled={sending || !sourcePublicKey}
               aria-label="Select asset"
             >
               {activeAssetList.map((a, i) => {
