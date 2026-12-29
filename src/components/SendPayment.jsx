@@ -125,6 +125,7 @@ export function SendPayment({
                 key={preset}
                 className="stellar-ui-chip"
                 onClick={() => setAmount(preset)}
+                disabled={sending}
               >
                 {preset} {assetCode}
               </button>
