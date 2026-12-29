@@ -86,7 +86,7 @@ export function TransactionHistory({ publicKey, limit = 10 }) {
   }
   if (loading) {
     return (
-      <div className="stellar-ui-history stellar-ui-loading-list">
+      <div className="stellar-ui-history stellar-ui-loading-list" role="status" aria-busy="true" aria-label="Loading transaction history">
         {[1, 2, 3].map((n) => (
           <div key={n} className="stellar-ui-skeleton-row">
             <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1 }}>

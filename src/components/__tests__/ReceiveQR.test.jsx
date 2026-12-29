@@ -12,6 +12,9 @@ describe("ReceiveQR Component", () => {
   it("renders loading skeleton when loading prop is true", () => {
     const { container } = render(<ReceiveQR publicKey="GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" loading={true} />);
     expect(container.querySelector(".stellar-ui-skeleton-qr")).toBeTruthy();
+    const status = container.querySelector('[role="status"]');
+    expect(status.getAttribute("aria-label")).toBe("Loading QR code");
+    expect(status.getAttribute("aria-busy")).toBe("true");
   });
 
   it("renders QR and copy address button when publicKey is provided", () => {

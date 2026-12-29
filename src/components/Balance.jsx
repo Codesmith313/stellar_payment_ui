@@ -20,7 +20,7 @@ export function Balance({ publicKey, pollMs = 0 }) {
 
   if (loading && !nativeBalance) {
     return (
-      <div className="stellar-ui-balance stellar-ui-loading">
+      <div className="stellar-ui-balance stellar-ui-loading" role="status" aria-busy="true" aria-label="Loading balance">
         <div className="stellar-ui-skeleton-amount"></div>
         <div className="stellar-ui-skeleton-label"></div>
       </div>
