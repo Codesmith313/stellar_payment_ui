@@ -108,6 +108,7 @@ export function SendPayment({
             value={destination}
             onChange={(e) => setDestination(e.target.value.trim())}
             placeholder="GA5Z... or G..."
+            disabled={sending || !sourcePublicKey}
             required
             autoComplete="off"
             spellCheck="false"
