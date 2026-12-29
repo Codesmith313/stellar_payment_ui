@@ -68,3 +68,20 @@ describe("TransactionHistory limit clamping", () => {
     await waitFor(() => expect(limitMock).toHaveBeenCalledWith(25));
   });
 });
+
+describe("TransactionHistory loading skeleton", () => {
+  it("announces loading to screen readers", () => {
+    vi.restoreAllMocks();
+    const builder = { forAccount: vi.fn(), order: vi.fn(), limit: vi.fn(), cursor: vi.fn(), call: vi.fn().mockReturnValue(new Promise(() => {})) };
+    builder.forAccount.mockReturnValue(builder);
+    builder.order.mockReturnValue(builder);
+    builder.limit.mockReturnValue(builder);
+    builder.cursor.mockReturnValue(builder);
+    vi.spyOn(horizon, "getServer").mockReturnValue({ payments: () => builder });
+    const { container } = render(<TransactionHistory publicKey={TEST_PUBKEY} />);
+    const status = container.querySelector('[role="status"]');
+    expect(status).toBeTruthy();
+    expect(status.getAttribute("aria-label")).toBe("Loading transaction history");
+    expect(status.getAttribute("aria-busy")).toBe("true");
+  });
+});
